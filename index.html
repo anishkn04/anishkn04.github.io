@@ -9,7 +9,7 @@
     <link rel="canonical" href="https://anishkn.com.np/">
     <meta property="og:type" content="website">
     <meta property="og:title" content="Anish Kumar Neupane | Backend &amp; Full-stack Engineer">
-    <meta property="og:description" content="Engineering résumé of Anish Kumar Neupane in Kathmandu, Nepal.">
+    <meta property="og:description" content="Anish Kumar Neupane builds software in Kathmandu, from pathology lab systems to Linux desktop tools.">
     <meta property="og:url" content="https://anishkn.com.np/">
     <meta property="og:image" content="https://anishkn.com.np/assets/og.jpg">
     <meta property="og:image:width" content="1200">
@@ -20,22 +20,54 @@
     <link rel="stylesheet" href="/styles/styles.css">
 </head>
 <body itemscope itemtype="https://schema.org/ProfilePage">
+    <a class="skip" href="#main">Skip to main content</a>
     <header class="masthead" itemprop="mainEntity" itemscope itemtype="https://schema.org/Person">
         <meta itemprop="name" content="Anish Kumar Neupane">
+        <meta itemprop="alternateName" content="Anish Neupane">
         <link itemprop="url" href="https://anishkn.com.np/">
-        <h1><img class="name" src="/assets/anish-kumar-neupane.png" width="2700" height="189" alt="Anish Kumar Neupane"></h1>
+        <div itemprop="hasOccupation" itemscope itemtype="https://schema.org/Occupation">
+            <meta itemprop="name" content="Backend and Full-stack Engineer">
+        </div>
+        <meta itemprop="alumniOf" content="Nepal College of Information Technology">
+        <meta itemprop="alumniOf" content="Nepal Institute of Health Sciences">
+        <h1><img class="name" fetchpriority="high"
+            srcset="/assets/name-400.png 400w, /assets/name-800.png 800w, /assets/name-1600.png 1600w, /assets/anish-kumar-neupane.png 2700w"
+            sizes="(max-width: 25rem) calc(100vw - 2.5rem), (max-width: 50rem) 90vw, 46rem"
+            src="/assets/anish-kumar-neupane.png" width="2700" height="189" alt="Anish Kumar Neupane"></h1>
+        <img class="portrait" itemprop="image" src="/assets/anish.webp" width="360" height="360" alt="">
         <p class="role" itemprop="jobTitle">Backend &amp; Full-stack Engineer</p>
-        <p class="location">Kathmandu, Nepal</p>
+        <p class="location" itemprop="homeLocation" itemscope itemtype="https://schema.org/Place"><span itemprop="name">Kathmandu, Nepal</span></p>
         <ul class="contact-links" role="list" aria-label="Contact and CV">
             <li><a href="mailto:anishkn04@gmail.com">Email<span class="print-email"> (anishkn04@gmail.com)</span></a></li>
             <li><a href="https://github.com/anishkn04" target="_blank" rel="noopener" aria-describedby="external-link-note" itemprop="sameAs">GitHub</a></li>
             <li><a href="https://www.linkedin.com/in/anishkn04" target="_blank" rel="noopener" aria-describedby="external-link-note" itemprop="sameAs">LinkedIn</a></li>
             <li><a href="/assets/anish-neupane-cv.pdf" rel="nofollow" download>Download CV (PDF)</a></li>
         </ul>
+        <nav aria-label="On this page">
+            <a href="#pathonet">PathoNet</a>
+            <a href="#experience">Experience</a>
+            <a href="#projects">Projects</a>
+            <a href="#publications">Research</a>
+            <a href="#community">Community</a>
+            <a href="#skills">Skills</a>
+            <a href="#contact">Contact</a>
+        </nav>
     </header>
 
-    <main>
-        <p class="intro">I build and deploy backend services, from REST API and database design through testing and production support. I work with ASP.NET Core, Ruby on Rails, Node.js, and PHP.</p>
+    <main id="main" tabindex="-1">
+        <p class="intro">I’m Anish Neupane, a software engineer and registered assistant pharmacist in Kathmandu. I build software for pathology labs. In my spare time, I make little tools to get my Linux desktop working the way I like.</p>
+
+        <section id="pathonet" aria-labelledby="pathonet-title">
+            <h2 id="pathonet-title">Currently building PathoNet</h2>
+            <p>I’m expanding PathoNet into a full-stack application for pathology labs. I’m building the Angular interface that staff will use to enter results, verify reports and handle billing. My next goal is to get it running in labs.</p>
+            <details>
+                <summary>How PathoNet handles reports and lab settings</summary>
+                <p>A report moves from draft through result entry and verification before it can be finalized. Each lab can configure automatic verification. The API keeps a history of changes so staff can trace edits to a record.</p>
+                <p>One design decision came down to dates. A lab can choose the Gregorian or Bikram Sambat calendar for its screens and PDFs. The underlying dates stay the same, so switching calendars preserves existing records and exports.</p>
+                <p>The backend uses ASP.NET Core, EF Core and PostgreSQL. The December 2026 calendar update passed 898 tests against PostgreSQL.</p>
+                <p>For labs that want to run the software locally, I’ve prepared a standalone Docker Compose setup. It runs the web interface, API and database together, with Caddy routing requests to the right service.</p>
+            </details>
+        </section>
 
         <section id="experience" aria-labelledby="experience-title">
             <h2 id="experience-title">Experience</h2>
@@ -48,9 +80,13 @@
                     <p class="date"><time datetime="2026-03">Mar 2026</time> – <time datetime="2026-08">Aug 2026</time></p>
                 </header>
                 <ul>
-                    <li>Built an ASP.NET Core 8 API with EF Core and PostgreSQL for pathology lab operations, covering patients, samples, test results, and billing.</li>
-                    <li>Required verification before reports could be finalized, logged record changes automatically, and tested the domain with 144 xUnit tests.</li>
+                    <li>Built REST endpoints with ASP.NET Core 8, EF Core and PostgreSQL, including server-side search, filtering and pagination.</li>
+                    <li>Implemented role-based access control and wrote 144 xUnit tests for the backend.</li>
                 </ul>
+                <details>
+                    <summary>Engineering details at Jog Chain</summary>
+                    <p>I used BCrypt for password hashing and paired JWT access tokens with refresh tokens. For database tests, I ran EF Core against an in-memory SQLite database so the tests exercised real queries. I also tested HTTP endpoints with WebApplicationFactory.</p>
+                </details>
             </article>
             <article class="entry">
                 <header class="entry-heading">
@@ -64,6 +100,10 @@
                     <li>Built a full-stack Rails application in a two-week sprint with APIs for authentication, group management, and messaging.</li>
                     <li>Set up Sidekiq and Redis for background jobs, automated email with Action Mailer, and tested the APIs with RSpec.</li>
                 </ul>
+                <details>
+                    <summary>Engineering details at Bajra</summary>
+                    <p>I used Devise and OmniAuth for sign-in and ActiveRecord with PostgreSQL for group membership. I wrote unit and integration tests for the API and moved email delivery into background jobs.</p>
+                </details>
             </article>
             <article class="entry">
                 <header class="entry-heading">
@@ -74,14 +114,20 @@
                     <p class="date"><time datetime="2025-11">Nov 2025</time> – <time datetime="2026-02">Feb 2026</time></p>
                 </header>
                 <ul>
-                    <li>Built and deployed a PHP and MariaDB portal for 3,000+ candidate profiles, with a REST API and an admin panel for managing content.</li>
+                    <li>Built the PHP and MariaDB backend for an election portal with 3,000+ candidate profiles, a REST API and an admin panel.</li>
                     <li>Improved SEO and page performance, helping the portal reach a 40.7% Google Search click-through rate and an average search position of 3.6.</li>
                 </ul>
+                <details>
+                    <summary>From the election map to the ballot paper</summary>
+                    <p>I connected the map to the candidate filters and made the site remember selections as visitors moved between pages. I also built a ballot paper view.</p>
+                    <p>Differences in party names sometimes paired a party with the wrong election symbol. I added a name validator and aligned the names with the Election Commission’s list.</p>
+                    <p>To speed up the site, I optimized images, prioritized the main image and switched the fonts to WOFF with long-term browser caching.</p>
+                </details>
             </article>
         </section>
 
         <section id="projects" aria-labelledby="projects-title">
-            <h2 id="projects-title">Projects</h2>
+            <h2 id="projects-title">Selected projects</h2>
             <article class="entry">
                 <header class="entry-heading">
                     <div>
@@ -90,48 +136,97 @@
                     </div>
                     <p class="date"><time datetime="2026-05">May 2026</time> – Present</p>
                 </header>
-                <p>Built .NET 8 services that deduplicated GitLab commits across branches and recorded LLM-based skill-matching decisions in an audit trail.</p>
+                <p>I built .NET 8 services that pull GitLab activity into team standups and record how a language model matches skills to tasks.</p>
+                <details>
+                    <summary>How commit sync and skill matching work</summary>
+                    <p>A commit can appear on several branches. I paginated each branch separately, then used the commit SHA to count it once. I also corrected timestamps and contributor attribution for standups.</p>
+                    <p>I integrated OpenRouter, Ollama and LM Studio, checked prompts against each model’s context limit, and exposed the history of skill matches through a REST endpoint.</p>
+                </details>
             </article>
             <article class="entry">
                 <header class="entry-heading">
                     <h3><a href="https://github.com/anishkn04/ActiveStudy" target="_blank" rel="noopener" aria-describedby="external-link-note">ActiveStudy</a></h3>
                     <p class="date"><time datetime="2026-01">Jan 2026</time></p>
                 </header>
-                <p>Designed the PostgreSQL schema and member, moderator, and admin permissions for a Rails study-group platform. Added weekly activity emails and deployed it on AWS EC2. Live demo at <a href="https://as.anishkn.com.np/" target="_blank" rel="noopener" aria-label="ActiveStudy live demo at as.anishkn.com.np" aria-describedby="external-link-note">as.anishkn.com.np</a>.</p>
+                <p>I built a Rails app for study groups with messaging and weekly email updates. I deployed it on AWS EC2 at <a href="https://as.anishkn.com.np/" target="_blank" rel="noopener" aria-label="ActiveStudy live demo at as.anishkn.com.np" aria-describedby="external-link-note">as.anishkn.com.np</a>.</p>
+                <details>
+                    <summary>How group permissions and weekly emails work</summary>
+                    <p>I designed the PostgreSQL schema and API for groups and membership. Roles determine who can manage members and change group settings. A weekly schedule triggers background jobs that collect each user’s activity and send a digest through Action Mailer.</p>
+                </details>
+            </article>
+            <article class="entry" id="uigf-converter">
+                <header class="entry-heading">
+                    <h3><a href="https://anishkn.com.np/uigfConverter/" target="_blank" rel="noopener" aria-describedby="external-link-note">UIGF Converter</a></h3>
+                    <a href="https://github.com/anishkn04/uigfConverter" target="_blank" rel="noopener" aria-label="UIGF Converter source on GitHub" aria-describedby="external-link-note">GitHub</a>
+                </header>
+                <p>I built a browser tool that lets Genshin Impact players move their wish history from paimon.moe to other trackers that accept UIGF v3.0 files.</p>
+                <details>
+                    <summary>How I separate accounts in a single export</summary>
+                    <p>One paimon.moe JSON file can contain several players’ histories. I use the account keys in the file to group wishes by player, then match character and weapon names to the item IDs that UIGF expects.</p>
+                    <p>The browser fetches public reference data and processes the file locally. Players can download a separate file for each account or skip the ones they don’t need.</p>
+                </details>
             </article>
             <article class="entry">
                 <header class="entry-heading">
                     <h3><a href="https://github.com/anishkn04/AcadNet" target="_blank" rel="noopener" aria-describedby="external-link-note">AcadNet</a></h3>
                     <p class="date"><time datetime="2025-05">May 2025</time> – <time datetime="2025-08">Aug 2025</time></p>
                 </header>
-                <p>Built GitHub sign-in in Express and migrated data from MongoDB to PostgreSQL for a React and TypeScript platform for study groups, forums, and resource sharing.</p>
+                <p>I worked on the Express backend for a React and TypeScript platform where students share resources and discuss coursework.</p>
+                <details>
+                    <summary>Why we moved to PostgreSQL</summary>
+                    <p>Groups, shared files and moderation decisions all depend on who has access. I migrated the data layer from MongoDB to PostgreSQL with Sequelize to model those relationships. I also implemented GitHub sign-in through Passport.js and stored refresh tokens in the database so they could rotate and expire.</p>
+                </details>
             </article>
         </section>
 
-        <section id="skills" aria-labelledby="skills-title">
-            <h2 id="skills-title">Skills</h2>
-            <dl class="skills">
-                <div>
-                    <dt>Languages</dt>
-                    <dd>Python, TypeScript, JavaScript, Ruby, C#, Bash, PHP</dd>
-                </div>
-                <div>
-                    <dt>Frameworks</dt>
-                    <dd>ASP.NET Core, Ruby on Rails, Node.js and Express, React, MediatR/CQRS, Hangfire, Sidekiq, Hotwire, Tailwind CSS</dd>
-                </div>
-                <div>
-                    <dt>Databases</dt>
-                    <dd>PostgreSQL (EF Core, ActiveRecord, Sequelize), MariaDB, Redis, MongoDB, DynamoDB</dd>
-                </div>
-                <div>
-                    <dt>Cloud &amp; DevOps</dt>
-                    <dd>AWS (EC2, Lambda, S3, DynamoDB, API Gateway), Docker, Linux, Git, CI/CD</dd>
-                </div>
-                <div>
-                    <dt>Auth, AI &amp; Testing</dt>
-                    <dd>JWT, OmniAuth/Devise, BCrypt, FluentValidation, OpenRouter, Ollama, LM Studio, xUnit, RSpec</dd>
-                </div>
-            </dl>
+        <section id="tools" aria-labelledby="tools-title">
+            <h2 id="tools-title">Other things I’ve built</h2>
+            <ul class="tools">
+                <li><a href="https://github.com/anishkn04/gtaskbar" target="_blank" rel="noopener" aria-describedby="external-link-note">gtaskbar</a> — I wanted Google Tasks in my Linux desktop tray. Thunderbird could sync my calendars but couldn’t fetch my tasks, so I built a Rust client that talks directly to the Google Tasks API.
+                    <details>
+                        <summary>See gtaskbar on Linux</summary>
+                        <img src="/assets/gtaskbar.webp" width="943" height="1024" loading="lazy" alt="The gtaskbar window with task lists in the sidebar, quick add, and a due-today reminder.">
+                    </details>
+                </li>
+                <li><a href="https://github.com/anishkn04/focus-mode" target="_blank" rel="noopener" aria-describedby="external-link-note">focus-mode</a> — A Hyprland tool that limits apps and websites during a focus session. To finish, you take a quiz on the topic you picked.</li>
+                <li><a href="https://github.com/anishkn04/GoTellem" target="_blank" rel="noopener" aria-describedby="external-link-note">GoTellem</a> — A Go command-line tool that watches a website or file for new events and posts updates to Discord and Facebook.</li>
+                <li><a href="https://anishkn.com.np/quiz/" target="_blank" rel="noopener" aria-describedby="external-link-note">Driving License Practice Quiz</a> — Practice for Nepal’s written driving test in English or Nepali, or browse the questions at your own pace. <a href="https://github.com/anishkn04/quiz" target="_blank" rel="noopener" aria-label="Driving License Practice Quiz source on GitHub" aria-describedby="external-link-note">GitHub</a></li>
+                <li><a href="https://anishkn.com.np/imposter/" target="_blank" rel="noopener" aria-describedby="external-link-note">Nepali Imposter</a> — A party game where friends pass one phone around to see their secret roles, then try to spot the imposter. <a href="https://github.com/anishkn04/imposter" target="_blank" rel="noopener" aria-label="Nepali Imposter source on GitHub" aria-describedby="external-link-note">GitHub</a></li>
+                <li><a href="https://github.com/anishkn04/Commodity-Seasonal-Price-Analysis" target="_blank" rel="noopener" aria-describedby="external-link-note">Commodity Seasonal Price Analysis</a> — A Python project I worked on to clean market data and group commodities by seasonal price patterns.</li>
+            </ul>
+        </section>
+
+        <section id="publications" aria-labelledby="publications-title">
+            <h2 id="publications-title">Research and publications</h2>
+            <article class="entry">
+                <header class="entry-heading">
+                    <h3><a href="https://doi.org/10.65091/icicset.v2i1.30" target="_blank" rel="noopener" aria-describedby="external-link-note">Evaluation of Machine Learning Techniques in Winner Predicting of The Hundred Games</a></h3>
+                    <p class="date"><time datetime="2025-12">Dec 2025</time></p>
+                </header>
+                <p class="research-summary">Can a model predict who will win a 100-ball cricket match? We compared three classifiers using match and ball-by-ball data. A pruned random forest performed best in cross-validation, though the unusually high accuracy raised concerns about overfitting.</p>
+                <p class="authors muted">Nepal R., Paudel N., <strong>Neupane A.K.</strong>, Chapagain R., Risal R. · ICICSET 2025</p>
+            </article>
+            <article class="entry">
+                <header class="entry-heading">
+                    <h3><a href="https://doi.org/10.65091/icicset.v2i1.20" target="_blank" rel="noopener" aria-describedby="external-link-note">Analyzing Behavior of Agricultural Commodities in Kalimati Tarkari Market using Machine Learning Technique and Prediction Strategies</a></h3>
+                    <p class="date"><time datetime="2025-12">Dec 2025</time></p>
+                </header>
+                <p class="research-summary">We analyzed daily wholesale prices at Kalimati from 2013 to 2023 across Nepal’s six seasons. Using time-series models and clustering, we found that most vegetables peaked in price in winter and cost less during the monsoon.</p>
+                <p class="authors muted">Nepal R., Paudel N., Risal R., <strong>Neupane A.K.</strong>, Chapagain R. · ICICSET 2025</p>
+            </article>
+        </section>
+
+        <section id="community" aria-labelledby="community-title">
+            <h2 id="community-title">Community and teaching</h2>
+            <article class="entry">
+                <h3>Nepal Open Source Klub</h3>
+                <p>I served on the technical committee from August 2024 to May 2025 and co-presented an introduction to Git and GitHub with Rishav Chapagain. For <a href="https://sfd.nosk.org.np/" target="_blank" rel="noopener" aria-describedby="external-link-note">Software Freedom Day</a> in 2024 and 2025, I built responsive navigation, moved sponsor data into a shared resource and reviewed <a href="https://github.com/noskofficial/sfd-website" target="_blank" rel="noopener" aria-describedby="external-link-note">website contributions</a>.</p>
+            </article>
+            <article class="entry">
+                <h3>Radiant Public Boarding School</h3>
+                <p>I taught at Radiant in Kathmandu from July 2024 to November 2025. I also helped the school register <a href="https://radiantschool.edu.np/" target="_blank" rel="noopener" aria-describedby="external-link-note">radiantschool.edu.np</a> and set up a basic website.</p>
+                <p>I built a <a href="https://radiant-4j2.pages.dev/" target="_blank" rel="noopener" aria-describedby="external-link-note">preview of the full school website</a>. We were still gathering content when I left, so the simpler site stayed on the school’s domain.</p>
+            </article>
         </section>
 
         <section id="education" aria-labelledby="education-title">
@@ -145,24 +240,37 @@
                     <p class="date"><time datetime="2022-12">Dec 2022</time> – <time datetime="2026-12">Dec 2026</time></p>
                 </header>
             </article>
+            <article class="entry personal">
+                <header class="entry-heading">
+                    <div>
+                        <h3>Diploma in Pharmacy</h3>
+                        <p class="muted">Nepal Institute of Health Sciences</p>
+                    </div>
+                    <p class="date">2020 – 2023</p>
+                </header>
+            </article>
         </section>
 
-        <section id="publications" aria-labelledby="publications-title">
-            <h2 id="publications-title">Publications</h2>
-            <article class="entry">
-                <header class="entry-heading">
-                    <h3><a href="https://doi.org/10.65091/icicset.v2i1.30" target="_blank" rel="noopener" aria-describedby="external-link-note">Evaluation of Machine Learning Techniques in Winner Predicting of The Hundred Games</a></h3>
-                    <p class="date"><time datetime="2025-12">Dec 2025</time></p>
-                </header>
-                <p class="muted">Nepal R., Paudel N., <strong>Neupane A.K.</strong>, Chapagain R., Risal R. · ICICSET 2025</p>
-            </article>
-            <article class="entry">
-                <header class="entry-heading">
-                    <h3><a href="https://doi.org/10.65091/icicset.v2i1.20" target="_blank" rel="noopener" aria-describedby="external-link-note">Analyzing Behavior of Agricultural Commodities in Kalimati Tarkari Market using Machine Learning Technique and Prediction Strategies</a></h3>
-                    <p class="date"><time datetime="2025-12">Dec 2025</time></p>
-                </header>
-                <p class="muted">Nepal R., Paudel N., Risal R., <strong>Neupane A.K.</strong>, Chapagain R. · ICICSET 2025</p>
-            </article>
+        <section id="skills" aria-labelledby="skills-title">
+            <h2 id="skills-title">Skills</h2>
+            <dl class="skills">
+                <div>
+                    <dt>Backend</dt>
+                    <dd>C# and ASP.NET Core, Ruby on Rails, Node.js and Express, PHP, Python</dd>
+                </div>
+                <div>
+                    <dt>Interfaces</dt>
+                    <dd>JavaScript, TypeScript, Angular, React, Hotwire, Tailwind CSS</dd>
+                </div>
+                <div>
+                    <dt>Data and jobs</dt>
+                    <dd>PostgreSQL, EF Core, ActiveRecord, Sequelize, MariaDB, Redis, MongoDB, Hangfire, Sidekiq</dd>
+                </div>
+                <div>
+                    <dt>Testing and delivery</dt>
+                    <dd>xUnit, RSpec, Git, CI/CD, Docker, Linux, Bash, AWS (EC2, Lambda, S3, DynamoDB, API Gateway)</dd>
+                </div>
+            </dl>
         </section>
 
         <section id="certifications" aria-labelledby="certifications-title">
@@ -172,6 +280,34 @@
                 <li><a href="https://www.freecodecamp.org/certification/anishkn04/foundational-c-sharp-with-microsoft" target="_blank" rel="noopener" aria-describedby="external-link-note">Foundational C# with Microsoft</a> <span class="muted">· freeCodeCamp</span></li>
                 <li><a href="https://www.freecodecamp.org/certification/anishkn04/responsive-web-design" target="_blank" rel="noopener" aria-describedby="external-link-note">Responsive Web Design</a> <span class="muted">· freeCodeCamp</span></li>
             </ul>
+            <details>
+                <summary>More credentials, training and workshops</summary>
+                <ul class="credentials">
+                    <li><a href="https://www.freecodecamp.org/certification/anishkn04/relational-database-v8" target="_blank" rel="noopener" aria-describedby="external-link-note">Relational Database</a> · freeCodeCamp</li>
+                    <li><a href="https://www.credly.com/badges/b94f0778-ea2e-4c05-81a1-69f8b29361db" target="_blank" rel="noopener" aria-describedby="external-link-note">Introduction to Cybersecurity</a> · Cisco Networking Academy</li>
+                    <li><a href="https://www.udemy.com/certificate/UC-91e8398b-37ea-45dc-8642-124a3f99a8e8/" target="_blank" rel="noopener" aria-describedby="external-link-note">Python: The Professional Guide For Beginners</a> · Udemy</li>
+                    <li>API Fundamentals Student Expert · Postman</li>
+                    <li>Introduction to Git · DataCamp</li>
+                    <li>Intermediate Git · DataCamp</li>
+                    <li>Introduction to GitHub Concepts · DataCamp</li>
+                </ul>
+                <h3>Training and participation</h3>
+                <ul class="credentials">
+                    <li>Ruby on Rails Traineeship · Bajra Technologies</li>
+                    <li>IoT and Robotics Workshop · Nepal Tek Community and NOSK</li>
+                    <li>Student Partnership Program · Hamrobazar</li>
+                </ul>
+            </details>
+        </section>
+
+        <section id="beyond" aria-labelledby="beyond-title">
+            <h2 id="beyond-title">Beyond work</h2>
+            <p>I like to hike and trek. Back at my desk, I’m usually trying out new software or tinkering with my Linux setup. I’ve been writing little tools to fix things that bother me since before AI coding assistants came along. These days I build more of them.</p>
+        </section>
+
+        <section id="contact" aria-labelledby="contact-title">
+            <h2 id="contact-title">Get in touch</h2>
+            <p>Have an engineering role in mind, a project to collaborate on, or a lab that could use PathoNet? <a href="mailto:anishkn04@gmail.com">Email me at anishkn04@gmail.com</a>.</p>
         </section>
     </main>
     <span id="external-link-note" hidden>Opens in a new tab.</span>
